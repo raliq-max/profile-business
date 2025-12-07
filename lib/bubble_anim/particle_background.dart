@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:raviportfolio/particle_flutter/particles.dart' as particle;
-import 'package:flutter_web/material.dart';
+import 'package:flutter/material.dart';
 import 'package:raviportfolio/simple_animations_package.dart';
 
 class ParticleBackgroundPage extends StatelessWidget {
@@ -9,7 +9,9 @@ class ParticleBackgroundPage extends StatelessWidget {
     return Stack(
       children: <Widget>[
         // AnimatedParticle(),
-         Positioned.fill(child: AnimatedBackground()), //Go to AnimatedBackground widget and comment the child to get bubble only background
+        Positioned.fill(
+            child:
+                AnimatedBackground()), //Go to AnimatedBackground widget and comment the child to get bubble only background
         // Positioned.fill(child: Particles(30)), //Uncomment when you need to show bubble
       ],
     );
@@ -57,9 +59,9 @@ class _ParticlesState extends State<Particles> {
 }
 
 class ParticleModel {
-  Animatable tween;
-  double size;
-  AnimationProgress animationProgress;
+  late Animatable tween;
+  late double size;
+  late AnimationProgress animationProgress;
   Random random;
 
   ParticleModel(this.random) {
@@ -102,7 +104,8 @@ class ParticlePainter extends CustomPainter {
 
     particles.forEach((particle) {
       var progress = particle.animationProgress.progress(time);
-      final animation = particle.tween.transform(progress);
+      final animation =
+          particle.tween.transform(progress) as Map<String, dynamic>;
       final position =
           Offset(animation["x"] * size.width, animation["y"] * size.height);
       canvas.drawCircle(position, size.width * 0.2 * particle.size, paint);
@@ -128,13 +131,18 @@ class AnimatedBackground extends StatelessWidget {
       tween: tween,
       duration: tween.duration,
       builder: (context, animation) {
+        final animationMap = animation as Map<String, dynamic>;
         return Container(
-          child: AnimatedParticle(), //Comment this when not using particle_flutter
+          child:
+              AnimatedParticle(), //Comment this when not using particle_flutter
           decoration: BoxDecoration(
               gradient: LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [animation["color1"], animation["color2"]])),
+                  colors: [
+                animationMap["color1"] as Color,
+                animationMap["color2"] as Color
+              ])),
         );
       },
     );
@@ -161,7 +169,8 @@ class _AnimatedParticleState extends State<AnimatedParticle> {
       tween: tween,
       duration: tween.duration,
       builder: (context, animation) {
-          return particle.Particles(150, animation["color1"]);
+        final animationMap = animation as Map<String, dynamic>;
+        return particle.Particles(150, animationMap["color1"] as Color);
       },
     );
   }

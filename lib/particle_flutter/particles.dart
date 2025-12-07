@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter_web/material.dart';
+import 'package:flutter/material.dart';
 import 'package:raviportfolio/particle_flutter/particle.dart';
 
 import 'draw_particles.dart';
@@ -13,22 +13,22 @@ class Particles extends StatefulWidget {
     this.particlesColor,
   );
   @override
-  ParticlesState createState() =>  ParticlesState();
+  ParticlesState createState() => ParticlesState();
 }
 
 class ParticlesState extends State<Particles>
     with SingleTickerProviderStateMixin {
-  Animation animation;
-  AnimationController animationController;
-  Random random =  Random();
+  late Animation animation;
+  late AnimationController animationController;
+  Random random = Random();
 
-  List<Particle> particlesList =  List();
+  List<Particle> particlesList = [];
 
   void addToParticlesList() {
     for (int i = 1; i <= widget.numParticle; i++) {
       // Added particle to particlesList
       particlesList.add(
-         Particle(
+        Particle(
           color: widget.particlesColor,
           xCoor: random.nextDouble() * 400 + 10,
           yCoor: random.nextDouble() * 400 + 10,
@@ -76,7 +76,7 @@ class ParticlesState extends State<Particles>
   Widget build(BuildContext context) {
     Particle.widgetHeight = MediaQuery.of(context).size.height;
     Particle.widgetWidth = MediaQuery.of(context).size.width;
-    return  CustomPaint(
+    return CustomPaint(
       foregroundPainter: DisplayPoints(
         particlesList: particlesList,
       ),

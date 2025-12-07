@@ -1,14 +1,14 @@
-import 'package:flutter_web/material.dart';
-import 'package:raviportfolio/profile_page.dart';
+import 'package:flutter/material.dart';
 
 import 'bubble_anim/particle_background.dart';
+import 'profile_page.dart';
 
 main() {
   runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({Key key}) : super(key: key);
+  const MyApp({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -19,17 +19,12 @@ class MyApp extends StatelessWidget {
         primaryColorDark: Colors.black,
         fontFamily: "GoogleSansRegular",
       ),
-      home: Container(
-        decoration: BoxDecoration(color: Colors.grey),
-        child: Stack(
-          children: <Widget>[
-           
-            ParticleBackgroundPage(),
-            ProfilePage(),
-          ],
-        ),
+      home: Stack(
+        children: <Widget>[
+          ParticleBackgroundPage(),
+          ProfilePage(),
+        ],
       ),
     );
   }
 }
-
