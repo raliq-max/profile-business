@@ -11,7 +11,7 @@ class ProfilePage extends StatelessWidget {
           onPressed: () {
             html.window.open("https://about.me/", "Vebora.ID");
           },
-          child: Text('About'),
+          child: Text('About Us'),
         ),
         OutlinedButton(
           onPressed: () {
@@ -140,28 +140,42 @@ class _HeroSectionState extends State<HeroSection>
                 Expanded(
                   child: Center(
                     child: isSmallScreen
-                        ? Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                'BUILDING MODERN\nWEBSITES FOR GROWING\nBUSINESSES',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 36,
-                                  fontWeight: FontWeight.bold,
-                                  height: 1.3,
+                        ? SingleChildScrollView(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                SizedBox(height: 20),
+                                Text(
+                                  'BUILDING MODERN\nWEBSITES FOR GROWING\nBUSINESSES',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize:
+                                        MediaQuery.of(context).size.width < 360
+                                            ? 28
+                                            : 32,
+                                    fontWeight: FontWeight.bold,
+                                    height: 1.2,
+                                    letterSpacing: 0.5,
+                                  ),
                                 ),
-                              ),
-                              SizedBox(height: 60),
-                              AnimatedImageWithSkew(),
-                            ],
+                                SizedBox(height: 40),
+                                SizedBox(
+                                  height: 250,
+                                  width:
+                                      MediaQuery.of(context).size.width * 0.8,
+                                  child: AnimatedImageWithSkew(),
+                                ),
+                                SizedBox(height: 20),
+                              ],
+                            ),
                           )
                         : Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               Expanded(
+                                flex: 1,
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -170,16 +184,22 @@ class _HeroSectionState extends State<HeroSection>
                                       'BUILDING MODERN\nWEBSITES FOR GROWING\nBUSINESSES',
                                       style: TextStyle(
                                         color: Colors.white,
-                                        fontSize: 56,
+                                        fontSize:
+                                            MediaQuery.of(context).size.width >
+                                                    1200
+                                                ? 64
+                                                : 56,
                                         fontWeight: FontWeight.bold,
-                                        height: 1.2,
+                                        height: 1.15,
+                                        letterSpacing: 0.5,
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
-                              SizedBox(width: 80),
+                              SizedBox(width: 60),
                               Expanded(
+                                flex: 1,
                                 child: AnimatedImageWithSkew(),
                               ),
                             ],
@@ -237,6 +257,10 @@ class _AnimatedImageWithSkewState extends State<AnimatedImageWithSkew>
 
   @override
   Widget build(BuildContext context) {
+    final isSmallScreen = ResponsiveWidget.isSmallScreen(context);
+    final imageHeight = isSmallScreen ? 250.0 : 400.0;
+    final imageWidth = isSmallScreen ? 280.0 : 350.0;
+
     return AnimatedBuilder(
       animation: _animationController,
       builder: (context, child) {
@@ -249,14 +273,16 @@ class _AnimatedImageWithSkewState extends State<AnimatedImageWithSkew>
           child: Opacity(
             opacity: _opacityAnimation.value,
             child: Container(
-              height: 400,
-              width: 350,
+              height: imageHeight,
+              width: imageWidth,
               decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(8),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.3),
-                    blurRadius: 30,
-                    offset: Offset(10, 10),
+                    color: Colors.black.withOpacity(0.4),
+                    blurRadius: isSmallScreen ? 20 : 30,
+                    offset:
+                        Offset(isSmallScreen ? 5 : 10, isSmallScreen ? 5 : 10),
                   ),
                 ],
               ),
