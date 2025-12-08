@@ -16,7 +16,7 @@ class ProfilePage extends StatelessWidget {
         OutlinedButton(
           onPressed: () {
             html.window.open(
-              "https://www.linkedin.com/in//",
+              "https://www.instagram.com/vebora.id?igsh=MXBmNzI2anZxbTlpdA==",
               "Vebora",
             );
           },
@@ -25,7 +25,7 @@ class ProfilePage extends StatelessWidget {
         OutlinedButton(
           onPressed: () {
             html.window.open(
-              "https://www.facebook.com/",
+              "https://wa.me/qr/PB3RQWZRLSD6F1",
               "Vebora",
             );
           },
@@ -116,7 +116,7 @@ class _HeroSectionState extends State<HeroSection>
                         ),
                         SizedBox(width: 12),
                         Text(
-                          'Vibora.ID',
+                          'Vebora.ID',
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 24,
